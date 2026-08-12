@@ -1,30 +1,20 @@
 import styled from "styled-components";
 import { Button } from "antd";
-
+import { useState } from "react";
+import { MenuOutlined, CloseOutlined } from "@ant-design/icons";
 const Nav = styled.nav`
   width: 100%;
-  height: 90px;
+  min-height: 90px;
   padding: 0 120px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  position: sticky;
-  top: 0;
-  z-index: 1000;
-  background: rgba(5, 8, 22, 0.92);
-  backdrop-filter: blur(18px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
-
-  @media (max-width: 992px) {
-    padding: 0 40px;
-  }
 
   @media (max-width: 768px) {
-    height: 80px;
-    padding: 0 20px;
-  }
+  padding: 0 20px;
+  height: 80px;
+}
 `;
-
 const Logo = styled.h1`
   font-size: 34px;
   font-weight: 700;
@@ -47,7 +37,27 @@ const NavLinks = styled.div`
   gap: 42px;
 
   @media (max-width: 768px) {
-    display: none;
+    position: fixed;
+    top: 80px;
+    right: ${({ open }) => (open ? "0" : "-300px")};
+
+    width: 280px;
+    height: calc(100vh - 80px);
+
+    background: #050816;
+
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+
+    padding: 30px;
+    gap: 24px;
+
+    transition: right 0.3s ease;
+    z-index: 999;
+
+    border-left: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: -10px 0 30px rgba(0, 0, 0, 0.4);
   }
 `;
 
@@ -68,6 +78,10 @@ const NavItem = styled.a`
   &:visited {
     text-decoration: none;
   }
+  @media (max-width: 768px) {
+  font-size: 18px;
+  width: 100%;
+}
 `;
 
 const ResumeButton = styled(Button)`
@@ -93,8 +107,23 @@ const ResumeButton = styled(Button)`
       #7454ff
     ) !important;
   }
+      @media (max-width: 768px) {
+    height: 40px !important;
+    padding: 0 18px !important;
+    font-size: 14px;
+  }
 `;
+const MenuButton = styled.div`
+  display: none;
 
+  @media (max-width: 768px) {
+    display: block;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    z-index: 1001;
+  }
+`;
 const ResumeLink = styled.a`
   text-decoration: none;
 
@@ -107,27 +136,37 @@ const ResumeLink = styled.a`
 `;
 
 export default function Navbar() {
+    const [menuOpen, setMenuOpen] = useState(false);
   return (
     <Nav>
       <Logo>
         Port<span>folio</span>
       </Logo>
+<MenuButton
+  onClick={() => setMenuOpen(!menuOpen)}
+>
+  {menuOpen ? (
+    <CloseOutlined />
+  ) : (
+    <MenuOutlined />
+  )}
+</MenuButton>
+          <NavLinks open={menuOpen}>
+        <NavItem  href="#home"  onClick={() => setMenuOpen(false)}>
+          Home</NavItem>
 
-      <NavLinks>
-        <NavItem href="#home">Home</NavItem>
+        <NavItem href="#about"  onClick={() => setMenuOpen(false)}>About</NavItem>
 
-        <NavItem href="#about">About</NavItem>
+        <NavItem href="#skills"  onClick={() => setMenuOpen(false)}>Skills</NavItem>
 
-        <NavItem href="#skills">Skills</NavItem>
-
-        <NavItem href="#projects">
+        <NavItem href="#projects"  onClick={() => setMenuOpen(false)}>
           Projects
         </NavItem>
 
-        <NavItem href="#experience">
+        <NavItem href="#experience"  onClick={() => setMenuOpen(false)}>
           Experience
         </NavItem>
-<NavItem href="#contact">
+<NavItem href="#contact"  onClick={() => setMenuOpen(false)}>
   Contact
 </NavItem>
       <ResumeLink

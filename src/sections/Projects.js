@@ -19,6 +19,10 @@ padding: 30px 0 40px;
   overflow: hidden;
 
   position: relative;
+
+  @media (max-width: 576px) {
+    padding: 20px 0 30px;
+  }
 `;
 
 const Blur = styled.div`
@@ -33,6 +37,12 @@ const Blur = styled.div`
 
   right: -120px;
   top: 0;
+
+  @media (max-width: 576px) {
+    width: 260px;
+    height: 260px;
+    filter: blur(90px);
+  }
 `;
 
 const Container = styled.div`
@@ -45,12 +55,20 @@ const Container = styled.div`
   @media (max-width: 768px) {
     padding: 0 24px;
   }
+
+  @media (max-width: 480px) {
+    padding: 0 18px;
+  }
 `;
 
 const Top = styled.div`
   margin-bottom: 34px;
 
   max-width: 620px;
+
+  @media (max-width: 480px) {
+    margin-bottom: 24px;
+  }
 `;
 
 const SmallTitle = styled.p`
@@ -63,6 +81,11 @@ const SmallTitle = styled.p`
   letter-spacing: 1px;
 
   margin-bottom: 14px;
+
+  @media (max-width: 480px) {
+    font-size: 13px;
+    margin-bottom: 10px;
+  }
 `;
 
 const Title = styled.h2`
@@ -92,6 +115,10 @@ const Title = styled.h2`
   @media (max-width: 768px) {
     font-size: 34px;
   }
+
+  @media (max-width: 480px) {
+    font-size: 28px;
+  }
 `;
 const Line = styled.div`
   width: 72px;
@@ -104,6 +131,8 @@ const Line = styled.div`
     #9f67ff,
     #7c3aed
   );
+
+  margin-bottom: 18px;
 `;
 
 const Description = styled.p`
@@ -112,6 +141,11 @@ const Description = styled.p`
   font-size: 14px;
 
   line-height: 1.9;
+
+  @media (max-width: 480px) {
+    font-size: 13px;
+    line-height: 1.7;
+  }
 `;
 
 const ProjectsGrid = styled.div`
@@ -127,6 +161,10 @@ const ProjectsGrid = styled.div`
 
   @media (max-width: 768px) {
     grid-template-columns: 1fr;
+  }
+
+  @media (max-width: 480px) {
+    gap: 14px;
   }
 `;
 
@@ -172,10 +210,18 @@ const ImageWrap = styled.div`
   ${ProjectCard}:hover & img {
     transform: scale(1.05);
   }
+
+  @media (max-width: 480px) {
+    height: 170px;
+  }
 `;
 
 const Content = styled.div`
   padding: 16px;
+
+  @media (max-width: 480px) {
+    padding: 14px;
+  }
 `;
 
 const ProjectTitle = styled.h3`
@@ -306,6 +352,8 @@ const projects = [
       "API",
       "JavaScript",
     ],
+    liveLink: "",
+    githubLink: "https://github.com/codewithnidhi19",
   },
 
 {
@@ -318,6 +366,8 @@ const projects = [
     "React.js",
     "Responsive UI",
   ],
+  liveLink: "",
+  githubLink: "https://github.com/codewithnidhi19",
 },
 
   {
@@ -330,6 +380,8 @@ const projects = [
       "Weather API",
       "Responsive",
     ],
+    liveLink: "",
+    githubLink: "https://github.com/codewithnidhi19",
   },
 
   {
@@ -342,6 +394,8 @@ const projects = [
       "CSS",
       "Javascript",
     ],
+    liveLink: "https://furever-home-sage.vercel.app/",
+    githubLink: "https://github.com/codewithnidhi19",
   },
 ];
 
@@ -418,12 +472,32 @@ export default function Projects() {
 
                 <Buttons>
 
-                  <LiveButton>
+                  <LiveButton
+                    onClick={() => {
+                      if (project.liveLink) {
+                        window.open(
+                          project.liveLink,
+                          "_blank",
+                          "noopener,noreferrer"
+                        );
+                      }
+                    }}
+                  >
                     Live Demo
                     <ArrowRightOutlined />
                   </LiveButton>
 
-                  <GithubButton>
+                  <GithubButton
+                    onClick={() => {
+                      if (project.githubLink) {
+                        window.open(
+                          project.githubLink,
+                          "_blank",
+                          "noopener,noreferrer"
+                        );
+                      }
+                    }}
+                  >
                     <GithubOutlined />
                   </GithubButton>
 

@@ -51,6 +51,12 @@ const Blur = styled.div`
   filter: blur(120px);
   right: -120px;
   top: -120px;
+
+  @media (max-width: 576px) {
+    width: 260px;
+    height: 260px;
+    filter: blur(90px);
+  }
 `;
 const Container = styled.div`
   max-width: 1380px;
@@ -66,18 +72,35 @@ const Container = styled.div`
 
   @media (max-width: 992px) {
     flex-direction: column;
-    padding: 100px 24px 40px;
+    padding: 90px 24px 40px;
+  }
+
+  @media (max-width: 576px) {
+    padding: 70px 18px 32px;
   }
 `;
 const Left = styled.div`
   flex: 0.82;
   z-index: 2;
+  width: 100%;
+
+  @media (max-width: 992px) {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
 `;
 const SmallText = styled.p`
   color: #8b5cf6;
   font-size: 18px;
   font-weight: 600;
   margin-bottom: 14px;
+
+  @media (max-width: 576px) {
+    font-size: 15px;
+    margin-bottom: 10px;
+  }
 `;
 
 const Title = styled.h1`
@@ -106,6 +129,11 @@ letter-spacing: -2px;
   @media (max-width: 768px) {
     font-size: 50px;
   }
+
+  @media (max-width: 480px) {
+    font-size: 38px;
+    letter-spacing: -1px;
+  }
 `;
 
 const Role = styled.h2`
@@ -115,7 +143,12 @@ const Role = styled.h2`
   margin-bottom: 20px;
 
   @media (max-width: 768px) {
-    font-size: 24px;
+    font-size: 20px;
+  }
+
+  @media (max-width: 480px) {
+    font-size: 17px;
+    margin-bottom: 14px;
   }
 `;
 
@@ -126,8 +159,18 @@ line-height: 2;
 max-width: 430px;
   margin-bottom: 34px;
 
+  @media (max-width: 992px) {
+    max-width: 100%;
+  }
+
   @media (max-width: 768px) {
     font-size: 15px;
+    line-height: 1.7;
+  }
+
+  @media (max-width: 480px) {
+    font-size: 14px;
+    margin-bottom: 26px;
   }
 `;
 
@@ -139,6 +182,8 @@ const ButtonGroup = styled.div`
 
   @media (max-width: 576px) {
     flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
   }
 `;
 
@@ -173,6 +218,12 @@ box-shadow:
   &:hover {
     transform: translateY(-3px);
   }
+
+  @media (max-width: 480px) {
+    height: 46px;
+    padding: 0 20px;
+    font-size: 14px;
+  }
 `;
 
 const SecondaryButton = styled.button`
@@ -200,12 +251,23 @@ font-size: 15px;
   &:hover {
     border-color: #8b5cf6;
   }
+
+  @media (max-width: 480px) {
+    height: 46px;
+    padding: 0 20px;
+    font-size: 14px;
+  }
 `;
 
 const SocialIcons = styled.div`
   display: flex;
   gap: 14px;
   margin-top:-7px;
+
+  @media (max-width: 992px) {
+    justify-content: center;
+    margin-top: 6px;
+  }
 `;
 
 const IconBox = styled.a`
@@ -231,6 +293,13 @@ const IconBox = styled.a`
     border-color: #8b5cf6;
     color: #8b5cf6;
   }
+
+  @media (max-width: 480px) {
+    width: 46px;
+    height: 46px;
+    font-size: 19px;
+    border-radius: 14px;
+  }
 `;
 const Right = styled.div`
   flex: 1.35;
@@ -241,6 +310,13 @@ const Right = styled.div`
 
 
   margin-left: -60px;
+
+  @media (max-width: 992px) {
+    margin-left: 0;
+    justify-content: center;
+    margin-top: 30px;
+    width: 100%;
+  }
 `;
 const HeroImage = styled.img`
   width: 100%;
@@ -254,6 +330,18 @@ transform: translateX(40px);
     drop-shadow(
       0 0 40px rgba(139,92,246,0.16)
     );
+
+  @media (max-width: 992px) {
+    transform: translateX(-18px);
+    max-width: 460px;
+    margin: 0 auto;
+    display: block;
+  }
+
+  @media (max-width: 576px) {
+    max-width: 320px;
+    transform: translateX(-12px);
+  }
 `;
 const ImageGlow = styled.div`
   position: absolute;
@@ -270,6 +358,13 @@ const ImageGlow = styled.div`
   top: 100px;
 
   z-index: -1;
+
+  @media (max-width: 576px) {
+    width: 280px;
+    height: 280px;
+    filter: blur(90px);
+    right: 0;
+  }
 `;
 export default function Hero() {
   return (
@@ -291,7 +386,7 @@ export default function Hero() {
           </Title>
 
           <Role>
-            Full Stack Developer
+            Frontend Developer
           </Role>
 
           <Description>

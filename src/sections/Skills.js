@@ -26,6 +26,10 @@ const SkillsWrapper = styled.section`
   overflow: hidden;
 
   position: relative;
+
+  @media (max-width: 576px) {
+    padding: 40px 0 16px;
+  }
 `;
 const Blur = styled.div`
   position: absolute;
@@ -39,6 +43,12 @@ const Blur = styled.div`
 
   left: -140px;
   bottom: -100px;
+
+  @media (max-width: 576px) {
+    width: 260px;
+    height: 260px;
+    filter: blur(90px);
+  }
 `;
 
 const Container = styled.div`
@@ -58,6 +68,13 @@ const Container = styled.div`
 
   @media (max-width: 992px) {
     grid-template-columns: 1fr;
+    padding: 0 24px;
+    gap: 36px;
+  }
+
+  @media (max-width: 480px) {
+    padding: 0 18px;
+    gap: 28px;
   }
 `;
 
@@ -67,6 +84,10 @@ const Left = styled.div`
   padding-top: 0px;
 
   margin-top: -30px;
+
+  @media (max-width: 992px) {
+    margin-top: 0;
+  }
 `;
 
 const SmallTitle = styled.p`
@@ -81,6 +102,11 @@ const SmallTitle = styled.p`
   margin-bottom: 18px;
 
   text-transform: uppercase;
+
+  @media (max-width: 480px) {
+    font-size: 14px;
+    margin-bottom: 12px;
+  }
 `;
 
 const Title = styled.h2`
@@ -110,10 +136,16 @@ const Title = styled.h2`
   @media (max-width: 768px) {
     font-size: 40px;
   }
+
+  @media (max-width: 480px) {
+    font-size: 32px;
+    letter-spacing: -1px;
+  }
 `;
 
 const Line = styled.div`
   width: 260px;
+  max-width: 100%;
   height: 4px;
 
   border-radius: 30px;
@@ -125,6 +157,10 @@ const Line = styled.div`
   );
 
   margin-bottom: 34px;
+
+  @media (max-width: 480px) {
+    margin-bottom: 24px;
+  }
 `;
 
 const Description = styled.p`
@@ -135,6 +171,11 @@ const Description = styled.p`
   line-height: 2;
 
   max-width: 520px;
+
+  @media (max-width: 480px) {
+    font-size: 14px;
+    line-height: 1.8;
+  }
 `;
 
 const Right = styled.div`
@@ -151,7 +192,12 @@ const Right = styled.div`
   }
 
   @media (max-width: 768px) {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  @media (max-width: 480px) {
     grid-template-columns: 1fr;
+    gap: 12px;
   }
 `;
 const SkillCard = styled.div`
@@ -185,6 +231,12 @@ const SkillCard = styled.div`
     box-shadow:
       0 10px 24px rgba(139,92,246,0.12);
   }
+
+  @media (max-width: 480px) {
+    height: 68px;
+    padding: 12px 14px;
+    border-radius: 16px;
+  }
 `;
 const IconBox = styled.div`
    min-width: 46px;
@@ -204,6 +256,12 @@ const IconBox = styled.div`
   font-size: 22px;
 
   color: ${({ color }) => color};
+
+  @media (max-width: 480px) {
+    min-width: 38px;
+    height: 38px;
+    font-size: 18px;
+  }
 `;
 
 const SkillName = styled.h3`
@@ -214,6 +272,10 @@ const SkillName = styled.h3`
   font-weight: 600;
 
   line-height: 1.3;
+
+  @media (max-width: 480px) {
+    font-size: 14px;
+  }
 `;
 
 const skills = [

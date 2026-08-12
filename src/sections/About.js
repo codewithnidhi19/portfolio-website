@@ -42,6 +42,17 @@ const AboutWrapper = styled.section`
 
   pointer-events: none;
 }
+
+  @media (max-width: 576px) {
+    padding: 40px 0 24px;
+
+    &::before {
+      width: 280px;
+      height: 280px;
+      filter: blur(90px);
+      right: -80px;
+    }
+  }
 `;
 
 const Container = styled.div`
@@ -61,6 +72,10 @@ const Container = styled.div`
     grid-template-columns: 1fr;
     padding: 0 24px;
   }
+
+  @media (max-width: 480px) {
+    padding: 0 18px;
+  }
 `;
 
 const Left = styled.div`
@@ -74,6 +89,11 @@ const SmallTitle = styled.p`
   font-weight: 600;
 
   margin-bottom: 16px;
+
+  @media (max-width: 480px) {
+    font-size: 14px;
+    margin-bottom: 12px;
+  }
 `;
 
 const Title = styled.h2`
@@ -101,6 +121,11 @@ line-height: 0.95;
 
   @media (max-width: 768px) {
     font-size: 38px;
+  }
+
+  @media (max-width: 480px) {
+    font-size: 30px;
+    letter-spacing: -1px;
   }
 `;
 
@@ -135,6 +160,10 @@ const Line = styled.div`
     right: -14px;
     top: -2px;
   }
+
+  @media (max-width: 480px) {
+    margin-bottom: 20px;
+  }
 `;
 
 const Description = styled.p`
@@ -146,6 +175,16 @@ const Description = styled.p`
   max-width: 410px;
 
   margin-bottom: 30px;
+
+  @media (max-width: 992px) {
+    max-width: 100%;
+  }
+
+  @media (max-width: 480px) {
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 22px;
+  }
 `;
 
 const StatsGrid = styled.div`
@@ -156,6 +195,11 @@ const StatsGrid = styled.div`
   gap: 10px;
 
   margin-top: 6px;
+
+  @media (max-width: 576px) {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
 `;
 const StatCard = styled.div`
   padding: 18px 14px;
@@ -196,6 +240,12 @@ const StatCard = styled.div`
     box-shadow:
       0 12px 35px rgba(159,103,255,0.12);
   }
+
+  @media (max-width: 576px) {
+    height: 130px;
+    padding: 16px 12px;
+    border-radius: 18px;
+  }
 `;
 
 const StatIcon = styled.div`
@@ -217,6 +267,13 @@ const StatIcon = styled.div`
   font-size: 18px;
 
   margin-bottom: 12px;
+
+  @media (max-width: 576px) {
+    width: 36px;
+    height: 36px;
+    font-size: 15px;
+    margin-bottom: 10px;
+  }
 `;
 const StatNumber = styled.h3`
   color: white;
@@ -225,12 +282,20 @@ const StatNumber = styled.h3`
   font-weight: 700;
 
   margin-bottom: 6px;
+
+  @media (max-width: 576px) {
+    font-size: 16px;
+  }
 `;
 const StatText = styled.p`
   color: #d2d7df;
 
   font-size: 12px;
   line-height: 1.5;
+
+  @media (max-width: 576px) {
+    font-size: 11px;
+  }
 `;
 const Right = styled.div`
   display: flex;
@@ -242,6 +307,7 @@ const Right = styled.div`
 `;
 const FeatureCard = styled.div`
   width: 460px;
+  max-width: 100%;
 
   min-height: 72px;
 
@@ -281,6 +347,16 @@ const FeatureCard = styled.div`
         rgba(28, 18, 54, 0.62)
       );
   }
+
+  @media (max-width: 992px) {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  @media (max-width: 480px) {
+    padding: 10px 14px;
+    border-radius: 14px;
+  }
 `;
 const FeatureIcon = styled.div`
   min-width: 46px;
@@ -289,6 +365,12 @@ const FeatureIcon = styled.div`
   border-radius: 14px;
 
   font-size: 18px;
+
+  @media (max-width: 480px) {
+    min-width: 40px;
+    height: 40px;
+    font-size: 16px;
+  }
 `;
 const FeatureContent = styled.div`
   flex: 1;
@@ -304,11 +386,19 @@ const FeatureText = styled.p`
   line-height: 1.6;
 
   max-width: 310px;
+
+  @media (max-width: 992px) {
+    max-width: 100%;
+  }
 `;
 const Arrow = styled.div`
   color: #9f67ff;
 
   font-size: 16px;
+
+  @media (max-width: 480px) {
+    display: none;
+  }
 `;
 
 export default function About() {
@@ -331,7 +421,7 @@ export default function About() {
           <Line />
 
         <Description>
-  Passionate Full Stack Developer focused on
+  Passionate Frontend Developer focused on
   building modern, responsive and visually
   appealing web applications using React.js,
   Next.js and modern frontend technologies.
